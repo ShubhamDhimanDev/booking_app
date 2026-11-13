@@ -65,6 +65,25 @@ class ProductVideoTest extends TestCase
         ])->assertSessionHasErrors('new_videos.0');
     }
 
+    public function test_video_size_limit_is_200_mb()
+    {
+        Storage::fake('public');
+        $u = $this->admin();
+        $p = Product::create(['name' => 'X', 'slug' => 'x']);
+
+        // 150 MB is fine...
+        $this->actingAs($u)->put(route('admin.products.update', $p), [
+            'name' => 'X', 'new_videos' => [UploadedFile::fake()->create('big.mp4', 150 * 1024, 'video/mp4')],
+        ])->assertSessionHasNoErrors();
+        $this->assertCount(1, $p->fresh()->videos);
+
+        // ...201 MB is not.
+        $this->actingAs($u)->put(route('admin.products.update', $p), [
+            'name' => 'X', 'keep_videos' => $p->fresh()->videos,
+            'new_videos' => [UploadedFile::fake()->create('huge.mp4', 201 * 1024, 'video/mp4')],
+        ])->assertSessionHasErrors('new_videos.0');
+    }
+
     public function test_product_page_lists_videos()
     {
         $country = Country::where('slug', 'en-in')->firstOrFail(); // seeded by the CMS migration

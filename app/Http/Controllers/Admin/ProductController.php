@@ -16,8 +16,8 @@ use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {
-    /** Largest product video, in KB (50 MB). The web server / php.ini upload limits must be at least this high. */
-    protected const MAX_VIDEO_KB = 51200;
+    /** Largest product video, in KB (200 MB). The web server / php.ini upload limits must be at least this high. */
+    protected const MAX_VIDEO_KB = 204800;
 
     public function __construct()
     {

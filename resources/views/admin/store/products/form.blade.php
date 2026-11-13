@@ -82,7 +82,7 @@
                 @endif
                 <input type="file" name="new_videos[]" class="form-control @error('new_videos.*') is-invalid @enderror" accept="video/mp4,video/webm,video/quicktime" multiple>
                 @error('new_videos.*')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
-                <div class="form-text">MP4, WebM or MOV, up to 50 MB each. Videos show after the images on the product page. Untick "keep" to remove a video.</div>
+                <div class="form-text">MP4, WebM or MOV, up to 200 MB each. Videos show after the images on the product page. Untick "keep" to remove a video.</div>
             </div>
         </div>
 
