@@ -16,6 +16,9 @@ use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {
+    /** Largest product video, in KB (50 MB). The web server / php.ini upload limits must be at least this high. */
+    protected const MAX_VIDEO_KB = 51200;
+
     public function __construct()
     {
         $this->middleware('role:admin|owner');
@@ -49,9 +52,10 @@ class ProductController extends Controller
     {
         $data = $this->validated($request);
         $images = $this->uploadImages($request, []);
+        $videos = $this->uploadVideos($request, []);
 
-        $product = DB::transaction(function () use ($data, $images) {
-            $product = Product::create($data['product'] + ['images' => $images]);
+        $product = DB::transaction(function () use ($data, $images, $videos) {
+            $product = Product::create($data['product'] + ['images' => $images, 'videos' => $videos]);
             $this->syncPrices($product, $data['prices']);
 
             return $product;
@@ -75,21 +79,26 @@ class ProductController extends Controller
         $keep = array_values(array_intersect($old, (array) $request->input('keep_images', [])));
         $images = $this->uploadImages($request, $keep);
 
-        DB::transaction(function () use ($product, $data, $images) {
-            $product->update($data['product'] + ['images' => $images]);
+        $oldVideos = $product->videos ?? [];
+        $keepVideos = array_values(array_intersect($oldVideos, (array) $request->input('keep_videos', [])));
+        $videos = $this->uploadVideos($request, $keepVideos);
+
+        DB::transaction(function () use ($product, $data, $images, $videos) {
+            $product->update($data['product'] + ['images' => $images, 'videos' => $videos]);
             $this->syncPrices($product, $data['prices']);
         });
 
         Product::deleteImageFiles(array_diff($old, $images));
+        Product::deleteImageFiles(array_diff($oldVideos, $videos));
 
         return redirect()->route('admin.products.edit', $product)->with('success', 'Product updated.');
     }
 
     public function destroy(Product $product)
     {
-        $images = $product->images ?? [];
+        $files = array_merge($product->images ?? [], $product->videos ?? []);
         $product->delete(); // past order items keep their own name/price snapshot
-        Product::deleteImageFiles($images);
+        Product::deleteImageFiles($files);
 
         return redirect()->route('admin.products.index')->with('success', 'Product deleted.');
     }
@@ -120,6 +129,7 @@ class ProductController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:500',
             'new_images.*' => 'image|max:10240',
+            'new_videos.*' => 'file|mimetypes:video/mp4,video/webm,video/quicktime|max:' . self::MAX_VIDEO_KB,
             'content' => 'nullable|array',
             'content.consult_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)\S*$/i'],
             'prices' => 'nullable|array',
@@ -170,6 +180,15 @@ class ProductController extends Controller
     {
         foreach ((array) $request->file('new_images', []) as $file) {
             $keep[] = Storage::disk('public')->url($file->store('products', 'public'));
+        }
+
+        return $keep;
+    }
+
+    protected function uploadVideos(Request $request, array $keep): array
+    {
+        foreach ((array) $request->file('new_videos', []) as $file) {
+            $keep[] = Storage::disk('public')->url($file->store('products/videos', 'public'));
         }
 
         return $keep;

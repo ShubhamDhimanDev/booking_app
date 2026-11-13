@@ -32,6 +32,11 @@ body.yp-body .st-wrap { padding-top: 12px; }
 .yp-thumb { width: 64px; height: 64px; background: var(--ink); border-radius: 3px; cursor: pointer; border: 1.5px solid transparent; padding: 0; overflow: hidden; opacity: .7; transition: border-color .2s, opacity .2s; }
 .yp-thumb.active { border-color: var(--gold); opacity: 1; }
 .yp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yp-frame video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+.yp-frame [hidden] { display: none; }
+.yp-thumb-video { position: relative; }
+.yp-thumb-video video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.yp-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; background: rgba(0,0,0,.28); }
 
 .yp-info { display: flex; flex-direction: column; gap: 18px; }
 .yp-cat { display: inline-flex; align-items: center; gap: 6px; background: var(--gold-pale); color: var(--gold); font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 2px; letter-spacing: .05em; text-transform: uppercase; width: fit-content; }

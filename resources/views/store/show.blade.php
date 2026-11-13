@@ -26,6 +26,7 @@
     $avg = $reviewCount ? collect($reviews)->avg('rating') : 0;
     $stars = fn ($n) => str_repeat('★', (int) round($n)) . str_repeat('☆', 5 - (int) round($n));
     $images = $product->images ?: [];
+    $videos = $product->videos ?: [];
     $name = $product->name;
 @endphp
 
@@ -90,13 +91,22 @@
                 @if($images)
                     <img id="yp-main" src="{{ $images[0] }}" alt="{{ $name }}">
                 @else
-                    <div class="yp-yantra-wrap">@include('store.partials.yp-yantra')</div>
+                    <div class="yp-yantra-wrap" id="yp-placeholder">@include('store.partials.yp-yantra')</div>
+                @endif
+                @if($videos)
+                    <video id="yp-video" controls playsinline preload="metadata" hidden></video>
                 @endif
             </div>
-            @if(count($images) > 1)
+            @if(count($images) + count($videos) > 1 || (! $images && $videos))
                 <div class="yp-thumbs">
                     @foreach($images as $i => $img)
-                        <button type="button" class="yp-thumb {{ $i === 0 ? 'active' : '' }}" data-src="{{ $img }}" aria-label="Show image {{ $i + 1 }}"><img src="{{ $img }}" alt=""></button>
+                        <button type="button" class="yp-thumb {{ $i === 0 ? 'active' : '' }}" data-type="image" data-src="{{ $img }}" aria-label="Show image {{ $i + 1 }}"><img src="{{ $img }}" alt=""></button>
+                    @endforeach
+                    @foreach($videos as $i => $vid)
+                        <button type="button" class="yp-thumb yp-thumb-video" data-type="video" data-src="{{ $vid }}" aria-label="Play video {{ $i + 1 }}">
+                            <video src="{{ $vid }}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>
+                            <span class="yp-play" aria-hidden="true">&#9654;</span>
+                        </button>
                     @endforeach
                 </div>
             @endif
@@ -439,12 +449,25 @@
 
 @push('scripts')
 <script>
-document.querySelectorAll('.yp-thumb').forEach(function (t) {
-    t.addEventListener('click', function () {
-        document.getElementById('yp-main').src = t.dataset.src;
-        document.querySelectorAll('.yp-thumb').forEach(function (x) { x.classList.remove('active'); });
-        t.classList.add('active');
+(function () {
+    var mainImg = document.getElementById('yp-main');
+    var placeholder = document.getElementById('yp-placeholder');
+    var video = document.getElementById('yp-video');
+
+    document.querySelectorAll('.yp-thumb').forEach(function (t) {
+        t.addEventListener('click', function () {
+            var isVideo = t.dataset.type === 'video';
+            if (mainImg) { mainImg.hidden = isVideo; if (!isVideo) { mainImg.src = t.dataset.src; } }
+            if (placeholder) { placeholder.hidden = true; }
+            if (video) {
+                video.pause();
+                video.hidden = !isVideo;
+                if (isVideo) { video.src = t.dataset.src; video.play().catch(function () {}); }
+            }
+            document.querySelectorAll('.yp-thumb').forEach(function (x) { x.classList.remove('active'); });
+            t.classList.add('active');
+        });
     });
-});
+})();
 </script>
 @endpush

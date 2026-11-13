@@ -68,6 +68,25 @@
         </div>
 
         <div class="card shadow-sm mb-4">
+            <div class="card-header">Videos</div>
+            <div class="card-body">
+                @if($product->exists && count($product->videos ?? []))
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        @foreach($product->videos as $vid)
+                            <label class="text-center">
+                                <video src="{{ $vid }}#t=0.1" preload="metadata" muted controls style="width:180px;height:110px;object-fit:cover;border-radius:6px;background:#000"></video><br>
+                                <input type="checkbox" name="keep_videos[]" value="{{ $vid }}" checked> keep
+                            </label>
+                        @endforeach
+                    </div>
+                @endif
+                <input type="file" name="new_videos[]" class="form-control @error('new_videos.*') is-invalid @enderror" accept="video/mp4,video/webm,video/quicktime" multiple>
+                @error('new_videos.*')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                <div class="form-text">MP4, WebM or MOV, up to 50 MB each. Videos show after the images on the product page. Untick "keep" to remove a video.</div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
             <div class="card-header">Pricing by country</div>
             <div class="card-body">
                 <p class="text-muted small">Fill in the MRP to sell this product in a country; leave it empty to hide it there. If the sale price is empty it equals the MRP. There is no tax or shipping, so the customer pays the sale price.</p>

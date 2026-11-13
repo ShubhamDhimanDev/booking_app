@@ -11,6 +11,7 @@ class Product extends Model
 
     protected $casts = [
         'images' => 'array',
+        'videos' => 'array',
         'content' => 'array',
         'track_stock' => 'boolean',
         'is_active' => 'boolean',
