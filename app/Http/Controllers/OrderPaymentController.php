@@ -104,6 +104,16 @@ class OrderPaymentController extends Controller
     {
         $order = $this->order($cmsCountry, $orderNumber)->load(['items', 'freeSessionInvite']);
 
+        // Self-heal: a paid order whose free-session link was never created (event set in Admin after the
+        // purchase, or the invite failed to save at payment time) gets it now. A no-op when none is due.
+        if ($order->isPaid() && ! $order->freeSessionInvite) {
+            try {
+                $order->setRelation('freeSessionInvite', $this->orders->createFreeSessionInvite($order));
+            } catch (\Throwable $e) {
+                Log::error('Free-session invite failed on thank-you: ' . $e->getMessage(), ['order' => $order->order_number]);
+            }
+        }
+
         return view('store.thankyou', ['country' => $cmsCountry, 'order' => $order]);
     }
 

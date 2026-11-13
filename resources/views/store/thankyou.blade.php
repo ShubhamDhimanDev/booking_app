@@ -25,11 +25,17 @@
         <p class="cms-text">Order <strong>{{ $order->order_number }}</strong> is waiting for the payment gateway to confirm. This page and your email will update once it does; you can safely refresh in a minute.</p>
     @endif
 
-    @if($invite && $invite->status === 'pending')
+    @if($invite)
         <div class="st-summary st-accent" style="margin:20px 0">
             <h3 style="margin-top:0">Your free session</h3>
-            <p class="cms-text">Your order includes a free session. Choose a slot that suits you (link valid until {{ $invite->expires_at->format('j F Y') }}).</p>
-            <a class="cms-btn" href="{{ url('/followup/' . $invite->token) }}">Book your free session</a>
+            @if($invite->isValid())
+                <p class="cms-text">Your order includes a free session. Choose a slot that suits you (link valid until {{ $invite->expires_at->format('j F Y') }}).</p>
+                <a class="cms-btn" href="{{ url('/followup/' . $invite->token) }}">Book your free session</a>
+            @elseif($invite->status === 'accepted')
+                <p class="cms-text" style="margin-bottom:0">Your free session is already booked. Check your email for the meeting details.</p>
+            @else
+                <p class="cms-text" style="margin-bottom:0">Your free-session link has expired. Please contact us with order number {{ $order->order_number }} and we will help you.</p>
+            @endif
         </div>
     @endif
 
