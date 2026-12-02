@@ -180,6 +180,31 @@
     </div>
 
     <div class="yp-content">
+        {{-- HOW IT WORKS --}}
+        @if($c('steps'))
+            @php
+                $stepIcons = ['bag', 'energy', 'bolt', 'truck'];
+                $stepCount = count($c('steps'));
+            @endphp
+            <section class="yp-sec">
+                <span class="yp-eyebrow">{{ $c('steps_eyebrow', 'What happens after you purchase') }}</span>
+                <h2 class="yp-h">{{ $c('steps_heading', 'How the ' . $name . ' works') }}</h2>
+                @if($c('steps_intro'))<p class="yp-p">{{ $c('steps_intro') }}</p>@endif
+                <div class="yp-hiw" style="--n: {{ $stepCount }}">
+                    @foreach($c('steps') as $i => $step)
+                        <div class="yp-hiw-step">
+                            <div class="yp-hiw-num">@include('store.partials.yp-icon', ['n' => $stepIcons[$i % count($stepIcons)], 'size' => 21, 'w' => 1.6])</div>
+                            <div>
+                                <div class="yp-hiw-label">Step {{ $i + 1 }}</div>
+                                <div class="yp-hiw-title">{{ $step['title'] }}</div>
+                                <p class="yp-hiw-desc">{{ $step['body'] }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
         {{-- BENEFITS --}}
         @if($c('benefit_cards'))
             <section class="yp-sec">
@@ -240,20 +265,6 @@
                         <div class="yp-card"><span class="yp-ico">@include('store.partials.yp-icon', ['n' => 'check', 'size' => 15, 'w' => 1.8])</span><p class="yp-cp">{{ $s }}</p></div>
                     @endforeach
                 </div>
-            </section>
-        @endif
-
-        {{-- HOW IT WORKS --}}
-        @if($c('steps'))
-            <section class="yp-sec">
-                <span class="yp-eyebrow">The process</span>
-                <h2 class="yp-h">{{ $c('steps_heading', 'How the ' . $name . ' works') }}</h2>
-                @foreach($c('steps') as $i => $step)
-                    <div class="yp-step">
-                        <div class="yp-num">{{ $i + 1 }}</div>
-                        <div><div class="yp-step-h">{{ $step['title'] }}</div><p class="yp-step-p">{{ $step['body'] }}</p></div>
-                    </div>
-                @endforeach
             </section>
         @endif
 
