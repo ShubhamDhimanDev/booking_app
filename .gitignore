@@ -18,3 +18,4 @@ yarn-error.log
 /.vscode
 *.zip
 *.log
+/.playwright-mcp

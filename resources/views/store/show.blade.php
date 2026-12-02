@@ -188,8 +188,8 @@
             @endphp
             <section class="yp-sec">
                 <span class="yp-eyebrow">{{ $c('steps_eyebrow', 'What happens after you purchase') }}</span>
-                <h2 class="yp-h">{{ $c('steps_heading', 'How the ' . $name . ' works') }}</h2>
-                @if($c('steps_intro'))<p class="yp-p">{{ $c('steps_intro') }}</p>@endif
+                <h2 class="yp-h">{{ $c('steps_heading', 'How it works') }}</h2>
+                <p class="yp-p">{{ $c('steps_intro', 'Every ' . $name . ' is personally energised by Chaitanya — not mass-produced. This is what the process looks like from purchase to delivery.') }}</p>
                 <div class="yp-hiw" style="--n: {{ $stepCount }}">
                     @foreach($c('steps') as $i => $step)
                         <div class="yp-hiw-step">

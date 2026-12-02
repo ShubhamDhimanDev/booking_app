@@ -22,7 +22,7 @@ class Product extends Model
     /** Single-value text fields of the landing-page content. */
     public const CONTENT_TEXT = [
         'subtitle', 'purpose', 'consult_url', 'benefits_intro', 'about_heading', 'about',
-        'steps_heading', 'energy_quote', 'note_quote', 'not_intro',
+        'steps_eyebrow', 'steps_heading', 'steps_intro', 'energy_quote', 'note_quote', 'not_intro',
     ];
 
     /** Lists of plain strings. */

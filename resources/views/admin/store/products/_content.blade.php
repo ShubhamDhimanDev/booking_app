@@ -88,7 +88,9 @@
 
         <hr>
         <div class="row g-3 mb-3">
-            <div class="col-md-6"><label class="form-label">Steps heading</label><input type="text" name="content[steps_heading]" class="form-control" value="{{ $c['steps_heading'] ?? '' }}" placeholder="How the {{ $product->name ?: 'product' }} works"></div>
+            <div class="col-md-6"><label class="form-label">Steps small heading (above title)</label><input type="text" name="content[steps_eyebrow]" class="form-control" value="{{ $c['steps_eyebrow'] ?? '' }}" placeholder="What happens after you purchase"></div>
+            <div class="col-md-6"><label class="form-label">Steps heading</label><input type="text" name="content[steps_heading]" class="form-control" value="{{ $c['steps_heading'] ?? '' }}" placeholder="How it works"></div>
+            <div class="col-12"><label class="form-label">Steps subheading</label><textarea name="content[steps_intro]" rows="2" class="form-control" placeholder="Every {{ $product->name ?: 'product' }} is personally energised by Chaitanya — not mass-produced. This is what the process looks like from purchase to delivery.">{{ $c['steps_intro'] ?? '' }}</textarea></div>
         </div>
         @include('admin.store.products._content-rows', ['key' => 'steps', 'meta' => $rows['steps'], 'items' => $c['steps'] ?? [], 'rowFields' => $rowFields])
 
