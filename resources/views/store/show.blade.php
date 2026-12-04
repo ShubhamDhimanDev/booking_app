@@ -450,7 +450,7 @@
                 <div class="yp-sticky-p">{{ $money($price->sale_price) }}</div>
             </div>
             <div class="yp-sticky-r">
-                @if($consultUrl)<a class="yp-btn ghost" href="{{ $consultUrl }}">Book consultation first</a>@endif
+                {{-- @if($consultUrl)<a class="yp-btn ghost" href="{{ $consultUrl }}">Book consultation first</a>@endif --}}
                 <button class="yp-btn" form="yp-add" @disabled(! $inStock)>{{ $inStock ? 'Add to cart' : 'Out of stock' }}</button>
             </div>
         </div>
