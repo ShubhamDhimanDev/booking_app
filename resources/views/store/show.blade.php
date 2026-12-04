@@ -168,7 +168,7 @@
             @if($inStock && $product->track_stock && $product->stock_qty <= 5)
                 <div class="yp-low">Only {{ $product->stock_qty }} left.</div>
             @endif
-            @if($consultUrl)<a class="yp-btn ghost" href="{{ $consultUrl }}">Book a consultation first</a>@endif
+            {{-- @if($consultUrl)<a class="yp-btn ghost" href="{{ $consultUrl }}">Book a consultation first</a>@endif --}}
 
             <div class="yp-delivery">
                 @foreach($cfg['delivery'] as $d)
