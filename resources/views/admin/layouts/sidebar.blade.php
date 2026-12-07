@@ -82,6 +82,17 @@
               </a>
           </li>
 
+          {{-- Blog --}}
+          <li class="nav-item">
+              <a class="nav-link {{ request()->routeIs('admin.blog.*') }}" href="{{ route('admin.blog.posts.index') }}">
+                  <i class="mdi mdi-post-outline menu-icon"></i>
+                  <span class="menu-title">Blog</span>
+                  @if($pendingComments = \App\Models\BlogComment::where('status', 'pending')->count())
+                      <span class="badge bg-warning text-dark ms-2" title="Comments waiting for approval">{{ $pendingComments }}</span>
+                  @endif
+              </a>
+          </li>
+
           {{-- Media manager --}}
           <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('admin.media.*') }}" href="{{ route('admin.media.index') }}">

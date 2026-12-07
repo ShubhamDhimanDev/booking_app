@@ -52,50 +52,5 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<script>
-(function () {
-    var csrf = document.querySelector('meta[name="csrf-token"]').content;
-    var list = document.getElementById('section-list');
-
-    // Drag-and-drop reorder -> POST the new id order.
-    Sortable.create(list, {
-        handle: '.drag-handle',
-        animation: 150,
-        onEnd: function () {
-            var order = Array.prototype.map.call(list.querySelectorAll('.section-card'), function (el) { return el.dataset.id; });
-            fetch(list.dataset.reorderUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' },
-                body: JSON.stringify({ order: order })
-            });
-        }
-    });
-
-    // Image fields: upload a file, drop the returned URL into the text input.
-    document.addEventListener('change', function (e) {
-        if (!e.target.classList.contains('image-upload')) return;
-        var input = e.target.closest('.image-field').querySelector('.image-url');
-        var fd = new FormData(); fd.append('file', e.target.files[0]);
-        fetch(e.target.dataset.url, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' }, body: fd })
-            .then(function (r) { return r.json(); })
-            .then(function (j) { if (j.url) input.value = j.url; else alert('Upload failed'); })
-            .catch(function () { alert('Upload failed'); });
-    });
-
-    // Repeater fields: add / remove rows.
-    document.addEventListener('click', function (e) {
-        var add = e.target.closest('.repeater-add');
-        if (add) {
-            var wrap = add.closest('.repeater');
-            var idx = wrap.querySelectorAll('.repeater-row').length;
-            var holder = document.createElement('div');
-            holder.innerHTML = wrap.querySelector('template').innerHTML.replace(/__INDEX__/g, idx).trim();
-            wrap.querySelector('.repeater-rows').appendChild(holder.firstElementChild);
-        }
-        var rm = e.target.closest('.repeater-remove');
-        if (rm) rm.closest('.repeater-row').remove();
-    });
-})();
-</script>
+    @include('admin.cms.partials.builder-scripts')
 @endpush

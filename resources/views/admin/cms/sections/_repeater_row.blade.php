@@ -1,4 +1,5 @@
 <div class="repeater-row border rounded p-2 mb-2">
+    <span class="row-handle mdi mdi-drag float-end" style="cursor: grab; font-size: 1.25rem;" title="Drag to reorder"></span>
     @foreach($field['fields'] as $sub => $subField)
         <label class="form-label small mb-0">{{ $subField['label'] }}</label>
         @if($subField['type'] === 'textarea')

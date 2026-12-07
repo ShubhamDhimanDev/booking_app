@@ -2,6 +2,11 @@
 // routes/admin.php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\BlogAuthorController;
+use App\Http\Controllers\Admin\BlogCommentController;
+use App\Http\Controllers\Admin\BlogPostController;
+use App\Http\Controllers\Admin\BlogSectionController;
+use App\Http\Controllers\Admin\BlogTaxonomyController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\NavigationController;
@@ -98,6 +103,29 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::put('/sections/{section}', [PageSectionController::class, 'update'])->name('sections.update');
         Route::delete('/sections/{section}', [PageSectionController::class, 'destroy'])->name('sections.destroy');
         Route::post('/cms/upload', [PageSectionController::class, 'upload'])->name('cms.upload');
+
+        // Blog: posts and their sections, categories/tags, authors, comment moderation
+        Route::prefix('/blog')->name('blog.')->group(function () {
+            Route::resource('/posts', BlogPostController::class)->except(['show']);
+            Route::post('/posts/{post}/duplicate', [BlogPostController::class, 'duplicate'])->name('posts.duplicate');
+            Route::post('/posts/{post}/sections', [BlogSectionController::class, 'store'])->name('posts.sections.store');
+            Route::post('/posts/{post}/sections/reorder', [BlogSectionController::class, 'reorder'])->name('posts.sections.reorder');
+            Route::put('/sections/{blogSection}', [BlogSectionController::class, 'update'])->name('sections.update');
+            Route::delete('/sections/{blogSection}', [BlogSectionController::class, 'destroy'])->name('sections.destroy');
+
+            Route::get('/taxonomy', [BlogTaxonomyController::class, 'index'])->name('taxonomy.index');
+            Route::post('/categories', [BlogTaxonomyController::class, 'storeCategory'])->name('categories.store');
+            Route::put('/categories/{category}', [BlogTaxonomyController::class, 'updateCategory'])->name('categories.update');
+            Route::delete('/categories/{category}', [BlogTaxonomyController::class, 'destroyCategory'])->name('categories.destroy');
+            Route::delete('/tags/{tag}', [BlogTaxonomyController::class, 'destroyTag'])->name('tags.destroy');
+
+            Route::resource('/authors', BlogAuthorController::class)->only(['index', 'store', 'update', 'destroy']);
+
+            Route::get('/comments', [BlogCommentController::class, 'index'])->name('comments.index');
+            Route::put('/comments/{comment}', [BlogCommentController::class, 'update'])->name('comments.update');
+            Route::post('/comments/{comment}/reply', [BlogCommentController::class, 'reply'])->name('comments.reply');
+            Route::delete('/comments/{comment}', [BlogCommentController::class, 'destroy'])->name('comments.destroy');
+        });
 
         // Media manager
         Route::resource('/media', MediaController::class)->only(['index', 'store', 'destroy']);

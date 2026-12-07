@@ -20,6 +20,7 @@ return [
         'verify-email', 'confirm-password', 'email', 'dashboard', 'storage', 'vendor', 'build', 'images',
         'css', 'js', 'admins', 'cms', 'auth', 'sanctum', 'up',
         'store', 'cart', 'checkout', 'order', 'orders',
+        'blog',
     ],
 
     // Visitor-country lookup by IP (used when no CDN country header is present).

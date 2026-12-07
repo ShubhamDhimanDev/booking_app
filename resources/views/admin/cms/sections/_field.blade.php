@@ -11,6 +11,18 @@
             <textarea name="{{ $inputName }}" class="form-control" rows="3">{{ $value }}</textarea>
             @break
 
+        @case('richtext')
+            <textarea name="{{ $inputName }}" id="rt-{{ $uid }}" class="form-control richtext" rows="12">{{ $value }}</textarea>
+            @break
+
+        @case('select')
+            <select name="{{ $inputName }}" class="form-select">
+                @foreach($field['options'] as $ov => $ol)
+                    <option value="{{ $ov }}" {{ (string) $value === (string) $ov ? 'selected' : '' }}>{{ $ol }}</option>
+                @endforeach
+            </select>
+            @break
+
         @case('image')
             <div class="image-field d-flex gap-2 align-items-center">
                 <input type="text" name="{{ $inputName }}" class="form-control image-url" value="{{ $value }}" placeholder="https://... or upload">

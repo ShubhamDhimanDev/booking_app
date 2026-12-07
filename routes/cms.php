@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BlogFeedController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CountryPageController;
@@ -16,6 +18,9 @@ use Illuminate\Support\Facades\Route;
 | Loaded last from routes/web.php. `{cmsCountry}` is bound to a Country slug
 | in RouteServiceProvider; unknown slugs 404.
 */
+
+// Must stay above `/{cmsCountry}`, which would otherwise read this as a country slug.
+Route::get('/sitemap-blog.xml', [BlogFeedController::class, 'sitemap'])->name('blog.sitemap');
 
 Route::get('/{cmsCountry}', [CountryPageController::class, 'home'])->name('country.home');
 Route::get('/{cmsCountry}/e/{event:slug}', [EventController::class, 'showInCountry'])->withoutScopedBindings()->middleware('event.country')->name('country.event');
@@ -43,5 +48,16 @@ Route::middleware('signed')->group(function () {
 });
 
 Route::post('/{cmsCountry}/forms/{section}', [FormSubmissionController::class, 'store'])->middleware('throttle:10,1')->whereNumber('section')->name('form.submit');
+
+// Blog. Also above the page catch-all (`blog` is a reserved page slug).
+Route::controller(BlogController::class)->group(function () {
+    Route::get('/{cmsCountry}/blog', 'index')->name('blog.index');
+    Route::get('/{cmsCountry}/blog/feed.xml', [BlogFeedController::class, 'rss'])->name('blog.rss');
+    Route::get('/{cmsCountry}/blog/category/{slug}', 'category')->name('blog.category');
+    Route::get('/{cmsCountry}/blog/tag/{slug}', 'tag')->name('blog.tag');
+    Route::get('/{cmsCountry}/blog/author/{slug}', 'author')->name('blog.author');
+    Route::get('/{cmsCountry}/blog/{slug}', 'show')->name('blog.show');
+    Route::post('/{cmsCountry}/blog/{slug}/comments', 'comment')->middleware('throttle:5,1')->name('blog.comment');
+});
 
 Route::get('/{cmsCountry}/{slug}', [CountryPageController::class, 'show'])->name('country.page');
