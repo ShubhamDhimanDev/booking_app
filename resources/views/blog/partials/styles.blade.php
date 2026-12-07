@@ -1,6 +1,7 @@
 {{-- Blog theme. Everything is scoped to .blog / .bl-* so the site header and footer are unaffected. --}}
 <style>
     .blog {
+        margin-top: 25px;
         --ink:#1d1a2b; --muted:#59546e; --paper:#fbf8f3; --card:#fff;
         --night:#1b1638; --night-2:#2a2152; --gold:#c9962e; --gold-dk:#8a6212; --gold-soft:#f6ebcf;
         --line:#e8e1d3; --r:16px;
