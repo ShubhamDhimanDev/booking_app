@@ -158,6 +158,19 @@ class BlogTest extends TestCase
         $this->assertNotFalse(simplexml_load_string($this->get('/sitemap-blog.xml')->getContent()));
     }
 
+    public function test_site_menu_links_to_the_blog_only_when_the_country_has_live_posts()
+    {
+        $link = 'href="' . route('blog.index', 'en-in') . '">Blog</a>';
+
+        $this->get('/en-in/blog')->assertOk()->assertDontSee($link, false);
+
+        $this->makePost(['status' => 'draft', 'published_at' => null]);
+        $this->get('/en-in/blog')->assertDontSee($link, false);
+
+        $this->makePost(['slug' => 'live-one', 'title' => 'Live one']);
+        $this->get('/en-in/blog')->assertOk()->assertSee($link, false);
+    }
+
     public function test_admin_can_create_a_post_add_save_and_reorder_sections()
     {
         $this->actingAs($this->admin());
