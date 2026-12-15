@@ -10,6 +10,7 @@
             <a href="{{ route('admin.blog.taxonomy.index', ['country_id' => $countryId]) }}" class="btn btn-outline-secondary">Categories &amp; tags</a>
             <a href="{{ route('admin.blog.authors.index') }}" class="btn btn-outline-secondary">Authors</a>
             <a href="{{ route('admin.blog.comments.index') }}" class="btn btn-outline-secondary">Comments</a>
+            <a href="{{ route('admin.blog.import.create', ['country_id' => $countryId]) }}" class="btn btn-outline-secondary">Import from WordPress</a>
             <a href="{{ route('admin.blog.posts.create', ['country_id' => $countryId]) }}" class="btn btn-primary">+ New post</a>
         </div>
     </div>

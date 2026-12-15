@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+	<title>Old Site</title>
+	<link>https://old-site.test</link>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://old-site.test</wp:base_site_url>
+	<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[admin_login]]></wp:author_login><wp:author_email><![CDATA[a@example.com]]></wp:author_email><wp:author_display_name><![CDATA[Asha Rao]]></wp:author_display_name></wp:author>
+
+	<item>
+		<title><![CDATA[Reading a chart &amp; more]]></title>
+		<link>https://old-site.test/reading-a-chart/</link>
+		<dc:creator><![CDATA[admin_login]]></dc:creator>
+		<content:encoded><![CDATA[<p>Intro paragraph with <strong>bold</strong> and a <a href="https://old-site.test/second-post/#faq">link to the second post</a>.</p>
+<img width="1024" src="https://old-site.test/wp-content/uploads/2026/01/lead.png" alt="Lead picture" srcset="https://old-site.test/wp-content/uploads/2026/01/lead-300x300.png 300w" sizes="(max-width: 1024px) 100vw, 1024px" />
+<a href="https://old-site.test/book/">
+	Book a session
+</a>
+<h2><strong>First idea</strong></h2>
+<p style="text-align: center;"><span style="color: #ffffff;">Centered text</span> <script>alert(1)</script><a href="javascript:alert(2)" onclick="x()">bad link</a></p>
+<p>&nbsp;</p>
+<h2>&nbsp;</h2>
+<p>https://www.youtube.com/watch?v=dQw4w9WgXcQ</p>
+<h2>Second idea</h2>
+<figure class="wp-block-image"><img src="https://old-site.test/wp-content/uploads/2026/01/inside.png" alt="Inside"/><figcaption>A caption</figcaption></figure>
+<p>శుభోదయం, తెలుగు text.</p>
+<p><img src="https://elsewhere.test/pic.png" alt="External"> inline picture in a sentence.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>10</wp:post_id>
+		<wp:post_date><![CDATA[2026-03-01 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-03-01 04:30:00]]></wp:post_date_gmt>
+		<wp:post_modified_gmt><![CDATA[2026-04-02 04:30:00]]></wp:post_modified_gmt>
+		<wp:post_name><![CDATA[reading-a-chart]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<category domain="category" nicename="astrology"><![CDATA[Astrology]]></category>
+		<category domain="post_tag" nicename="career"><![CDATA[Career]]></category>
+		<category domain="post_tag" nicename="love"><![CDATA[Love, Marriage]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[rank_math_title]]></wp:meta_key><wp:meta_value><![CDATA[Reading a chart | Old Site]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[rank_math_description]]></wp:meta_key><wp:meta_value><![CDATA[  Learn &amp; decide.  ]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_elementor_data]]></wp:meta_key><wp:meta_value><![CDATA[[{"huge":"page builder json"}]]]></wp:meta_value></wp:postmeta>
+		<wp:comment><wp:comment_id>1</wp:comment_id><wp:comment_author><![CDATA[Ravi]]></wp:comment_author><wp:comment_author_email><![CDATA[ravi@example.com]]></wp:comment_author_email><wp:comment_author_IP><![CDATA[1.2.3.4]]></wp:comment_author_IP><wp:comment_date_gmt><![CDATA[2026-03-02 05:00:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Very <b>helpful</b> &amp; clear.]]></wp:comment_content><wp:comment_approved><![CDATA[1]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent><wp:comment_user_id>0</wp:comment_user_id></wp:comment>
+		<wp:comment><wp:comment_id>2</wp:comment_id><wp:comment_author><![CDATA[Asha Rao]]></wp:comment_author><wp:comment_author_email><![CDATA[a@example.com]]></wp:comment_author_email><wp:comment_date_gmt><![CDATA[2026-03-03 05:00:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Thank you!]]></wp:comment_content><wp:comment_approved><![CDATA[1]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>1</wp:comment_parent><wp:comment_user_id>1</wp:comment_user_id></wp:comment>
+		<wp:comment><wp:comment_id>3</wp:comment_id><wp:comment_author><![CDATA[Maya]]></wp:comment_author><wp:comment_author_email><![CDATA[m@example.com]]></wp:comment_author_email><wp:comment_date_gmt><![CDATA[2026-03-04 05:00:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Waiting for a decision.]]></wp:comment_content><wp:comment_approved><![CDATA[0]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent><wp:comment_user_id>0</wp:comment_user_id></wp:comment>
+		<wp:comment><wp:comment_id>4</wp:comment_id><wp:comment_author><![CDATA[Bot]]></wp:comment_author><wp:comment_date_gmt><![CDATA[2026-03-04 06:00:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Buy now]]></wp:comment_content><wp:comment_approved><![CDATA[spam]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent><wp:comment_user_id>0</wp:comment_user_id></wp:comment>
+		<wp:comment><wp:comment_id>5</wp:comment_id><wp:comment_author><![CDATA[Other blog]]></wp:comment_author><wp:comment_date_gmt><![CDATA[2026-03-05 06:00:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[[…] read this […]]]></wp:comment_content><wp:comment_approved><![CDATA[1]]></wp:comment_approved><wp:comment_type><![CDATA[pingback]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent><wp:comment_user_id>0</wp:comment_user_id></wp:comment>
+	</item>
+
+	<item>
+		<title><![CDATA[Second post]]></title>
+		<link>https://old-site.test/second-post/</link>
+		<dc:creator><![CDATA[admin_login]]></dc:creator>
+		<content:encoded><![CDATA[<p>Just one paragraph.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[A hand-written excerpt.]]></excerpt:encoded>
+		<wp:post_id>11</wp:post_id>
+		<wp:post_date><![CDATA[2026-05-01 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[0000-00-00 00:00:00]]></wp:post_date_gmt>
+		<wp:post_name><![CDATA[second-post]]></wp:post_name>
+		<wp:status><![CDATA[draft]]></wp:status>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:postmeta><wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key><wp:meta_value><![CDATA[30]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[rank_math_title]]></wp:meta_key><wp:meta_value><![CDATA[%title% %sep% %sitename%]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[rank_math_robots]]></wp:meta_key><wp:meta_value><![CDATA[a:2:{i:0;s:7:"noindex";i:1;s:8:"nofollow";}]]></wp:meta_value></wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[An about page]]></title>
+		<link>https://old-site.test/about/</link>
+		<content:encoded><![CDATA[<p>About</p>]]></content:encoded>
+		<wp:post_id>12</wp:post_id>
+		<wp:post_name><![CDATA[about]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+	</item>
+
+	<item>
+		<title><![CDATA[Thrown away]]></title>
+		<content:encoded><![CDATA[<p>x</p>]]></content:encoded>
+		<wp:post_id>13</wp:post_id>
+		<wp:post_name><![CDATA[thrown-away]]></wp:post_name>
+		<wp:status><![CDATA[trash]]></wp:status>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+	</item>
+
+	<item>
+		<title><![CDATA[featured]]></title>
+		<link>https://old-site.test/?attachment_id=30</link>
+		<wp:post_id>30</wp:post_id>
+		<wp:post_name><![CDATA[featured]]></wp:post_name>
+		<wp:status><![CDATA[inherit]]></wp:status>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:attachment_url><![CDATA[https://old-site.test/wp-content/uploads/2026/01/featured.png]]></wp:attachment_url>
+	</item>
+</channel>
+</rss>

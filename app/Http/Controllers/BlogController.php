@@ -22,7 +22,7 @@ class BlogController extends Controller
     private const COUNTRY_COOKIE_MINUTES = 60 * 24 * 365;
 
     /** More links than this and a comment goes straight to spam. */
-    private const MAX_COMMENT_LINKS = 2;
+    public const MAX_COMMENT_LINKS = 2;
 
     /** `/{country}/blog` (with optional ?q= search) */
     public function index(Request $request, Country $cmsCountry)

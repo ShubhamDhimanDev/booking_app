@@ -4,6 +4,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\BlogAuthorController;
 use App\Http\Controllers\Admin\BlogCommentController;
+use App\Http\Controllers\Admin\BlogImportController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\BlogSectionController;
 use App\Http\Controllers\Admin\BlogTaxonomyController;
@@ -106,6 +107,13 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         // Blog: posts and their sections, categories/tags, authors, comment moderation
         Route::prefix('/blog')->name('blog.')->group(function () {
+            // Import posts from a WordPress export file (.xml)
+            Route::get('/import', [BlogImportController::class, 'create'])->name('import.create');
+            Route::post('/import', [BlogImportController::class, 'upload'])->name('import.upload');
+            Route::get('/import/result', [BlogImportController::class, 'result'])->name('import.result');
+            Route::get('/import/{token}', [BlogImportController::class, 'preview'])->where('token', '[a-f0-9]{32}')->name('import.preview');
+            Route::post('/import/{token}', [BlogImportController::class, 'store'])->where('token', '[a-f0-9]{32}')->name('import.store');
+
             Route::resource('/posts', BlogPostController::class)->except(['show']);
             Route::post('/posts/{post}/duplicate', [BlogPostController::class, 'duplicate'])->name('posts.duplicate');
             Route::post('/posts/{post}/sections', [BlogSectionController::class, 'store'])->name('posts.sections.store');
